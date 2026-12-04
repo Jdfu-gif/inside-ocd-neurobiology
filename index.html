@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside OCD | The Neurobiology Explorer</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1b2945;--ink:#eef3ff;--muted:#aebbd3;--cyan:#67e8f9;--violet:#b8a4ff;--coral:#ff9b8f;--lime:#b8ef9b;--line:#344360}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#202c4b 0,transparent 32%),var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--cyan)}.wrap{width:min(1100px,92%);margin:auto}.nav{position:sticky;top:0;z-index:10;background:#0b1020eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}.brand{font-weight:800;letter-spacing:.04em}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:white}
+.hero{padding:76px 0 58px}.eyebrow{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;font-weight:800}.hero h1{font-size:clamp(2.6rem,7vw,5.7rem);line-height:.98;letter-spacing:-.06em;margin:16px 0}.hero h1 em{font-style:normal;color:var(--violet)}.hero p{max-width:700px;color:var(--muted);font-size:1.12rem}.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:.82rem;margin:6px 6px 0 0}
+section{padding:54px 0;scroll-margin-top:76px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.sectionhead h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;margin:5px 0}.sectionhead p{max-width:520px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#111a2e);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 45px #0002}.card h3{margin:8px 0;font-size:1.25rem}.card p{color:var(--muted);margin:.4rem 0}.tag{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.cyan{color:var(--cyan)}.violet{color:var(--violet)}.coral{color:var(--coral)}.lime{color:var(--lime)}
+.region{cursor:pointer;transition:.2s;position:relative;overflow:hidden}.region:hover,.region.active{transform:translateY(-4px);border-color:var(--cyan);background:linear-gradient(145deg,#1a2d47,#141d33)}.region .number{font-size:2rem;font-weight:900;color:#ffffff20;position:absolute;right:18px;top:8px}.detail{margin-top:16px;min-height:210px}.detail h3{font-size:1.5rem}.detail .big{font-size:1rem;color:var(--ink)}.detailgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.mini{background:#0d1629;border:1px solid var(--line);border-radius:14px;padding:16px}.mini strong{display:block;color:var(--cyan);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.diagram{background:#0d1629;border:1px solid var(--line);border-radius:22px;padding:18px;overflow:hidden}.diagram svg{width:100%;height:auto;display:block}.node{cursor:pointer}.node rect{fill:#1b2945;stroke:#526789;stroke-width:1.5;rx:13}.node text{fill:#eef3ff;font-size:14px;font-weight:700;text-anchor:middle}.node:hover rect,.node.selected rect{stroke:var(--cyan);stroke-width:3}.edge{stroke:#7890b8;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.edge.dashed{stroke-dasharray:7 6;stroke:var(--violet)}.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;margin-top:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--cyan)}
+.pathnote{margin-top:14px;padding:16px;border-radius:14px;background:#17243c;color:var(--muted);min-height:70px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.step{border:1px solid var(--line);border-radius:14px;padding:14px;background:#111a2e}.step b{display:block;color:var(--cyan);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}.step span{font-size:.92rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bar{height:9px;background:#273653;border-radius:9px;overflow:hidden;margin:9px 0 15px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#111a2e;border:1px solid var(--line);color:var(--muted);padding:10px 14px;border-radius:999px;cursor:pointer;font:inherit}.tab.active{background:var(--cyan);color:#07121f;border-color:var(--cyan);font-weight:800}.tabcontent{min-height:150px}
+.quizq{font-size:1.15rem;font-weight:700}.answers{display:grid;gap:9px;margin:14px 0}.answer{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#101a2e;color:var(--ink);text-align:left;cursor:pointer;font:inherit}.answer:hover{border-color:var(--cyan)}.feedback{min-height:28px;color:var(--lime);font-weight:700}.quiztop{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);margin-bottom:0}.callout{border-left:3px solid var(--violet);padding:12px 16px;background:#1a2140;border-radius:0 12px 12px 0;color:var(--muted);margin:18px 0}.sources li{margin:10px 0;color:var(--muted)}footer{padding:36px 0 55px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.show{opacity:1;transform:none}
+
+.brain3d-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:stretch}
+.brain3d-stage{position:relative;min-height:410px;background:radial-gradient(ellipse at 50% 45%,#243757,#0a1325 72%);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+#brain3dCanvas{position:absolute;inset:0;cursor:grab}#brain3dCanvas:active{cursor:grabbing}#brain3dCanvas canvas{display:block;width:100%;height:100%}
+.brain3d-hint{position:absolute;left:14px;top:12px;color:#c4d1e8;background:#101a2dbb;border:1px solid #405271;border-radius:999px;padding:5px 10px;font-size:.78rem;pointer-events:none}
+.brain3d-controls{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}.brain3d-controls .tab{font-size:.8rem;padding:7px 11px;background:#101a2ddd}
+.brain3d-info{background:#0d1629;border:1px solid var(--line);border-radius:16px;padding:20px;min-height:250px}.brain3d-info h3{font-size:1.35rem;margin:10px 0}.brain3d-info p{color:var(--muted)}
+.brain3d-fallback{margin-top:12px;color:var(--coral)}
+@media(max-width:760px){.brain3d-layout{grid-template-columns:1fr}.brain3d-stage{min-height:340px}}
+
+@media(max-width:760px){.grid,.split,.detailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{display:none}.hero{padding-top:55px}.sectionhead{display:block}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap navin"><div class="brand">INSIDE <span>OCD</span></div><nav class="navlinks"><a href="#regions">Brain regions</a><a href="#circuit">Brain circuit</a><a href="#chemistry">Neurotransmitters</a><a href="#quiz">Test yourself</a></nav></div></header>
+<main>
+<section class="hero wrap">
+<div class="eyebrow">Neuroscience • Interactive explainer</div>
+<h1>Inside the<br><em>OCD brain.</em></h1>
+<p>OCD is linked to differences in how brain networks evaluate possible threats, detect errors, and regulate repeated actions. Explore three important regions—and the communication pathway that connects them.</p>
+<div><span class="pill">01 / Brain structures</span><span class="pill">02 / Structure vs. activity</span><span class="pill">03 / Neurotransmitters</span><span class="pill">04 / Neural pathways</span></div>
+</section>
+
+<section id="brain3d" class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Rotate and explore</div><h2>3D brain explorer</h2></div><p>Drag with your mouse to rotate the brain. Scroll to zoom. Select a glowing marker to learn about each area.</p></div>
+<div class="card brain3d-card">
+  <div class="brain3d-layout">
+    <div class="brain3d-stage">
+      <div id="brain3dCanvas" aria-label="Interactive 3D brain model. Drag to rotate and scroll to zoom."></div>
+      <div class="brain3d-hint">↔ Drag to rotate &nbsp; • &nbsp; Scroll to zoom</div>
+      <div class="brain3d-controls"><button id="brainReset" class="tab">Reset view</button><button id="brainLabels" class="tab active">Show labels</button></div>
+    </div>
+    <div class="brain3d-info" id="brain3dInfo" aria-live="polite">
+      <span class="tag cyan">SELECT A MARKER</span><h3>Explore the highlighted areas</h3>
+      <p>Three areas linked to OCD research are marked on this simplified model.</p>
+      <p><b>Blue:</b> Anterior cingulate cortex (ACC)<br><b>Coral:</b> Amygdala<br><b>Violet:</b> Orbitofrontal cortex (OFC)</p>
+      <div class="callout">The markers show approximate locations, not exact boundaries. The amygdala and much of the ACC are deeper inside the brain, so this model uses a see-through view to help show them.</div>
+    </div>
+  </div>
+  <div class="brain3d-fallback" id="brain3dFallback" hidden>To view the rotatable 3D model, open this page while connected to the internet. The rest of the website still works without it.</div>
+</div>
+</section>
+
+<section id="regions" class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Explore the structures</div><h2>Three regions to know</h2></div><p>Select a brain region to reveal its normal role and how researchers think it may be involved in OCD.</p></div>
+<div class="grid">
+<button class="card region active" data-region="acc" style="text-align:left;color:inherit"><span class="number">01</span><span class="tag cyan">Monitoring</span><h3>Anterior cingulate cortex</h3><p>ACC • notices conflict, errors, and the feeling that something is not quite right.</p></button>
+<button class="card region" data-region="amygdala" style="text-align:left;color:inherit"><span class="number">02</span><span class="tag coral">Emotion</span><h3>Amygdala</h3><p>Helps process emotional importance, including fear and threat-related learning.</p></button>
+<button class="card region" data-region="ofc" style="text-align:left;color:inherit"><span class="number">03</span><span class="tag violet">Evaluation</span><h3>Orbitofrontal cortex</h3><p>OFC • evaluates outcomes, value, and whether something may be risky.</p></button>
+</div>
+<div class="card detail" id="regionDetail" aria-live="polite">
+<div class="detailgrid"><div><span class="tag cyan">01 / ACC</span><h3>Anterior cingulate cortex</h3><p class="big">Think of it as the brain's “error-monitoring” and conflict-monitoring system.</p><p>It helps notice when an action conflicts with a goal or when something feels incomplete.</p></div><div class="mini"><strong>Possible OCD connection</strong>Some studies find altered or increased activity in parts of the ACC, especially during symptom-related or error-monitoring tasks. This may contribute to persistent doubt or a feeling that something is not resolved—but it is not the only cause of compulsions.</div></div>
+</div>
+</section>
+<section class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">What changes?</div><h2>Structure ≠ activity</h2></div><p>Brain scans measure different things. Researchers study both anatomy and how strongly networks activate or communicate.</p></div>
+<div class="split">
+<div class="card"><span class="tag cyan">Structural changes • MRI</span><h3>What the brain looks like</h3><p>Studies have reported group-level differences in gray-matter volume, cortical thickness, and white-matter connections in parts of frontal and subcortical circuits.</p><div class="callout">Important: findings vary between studies and people. There is no single “OCD brain shape,” and a scan cannot diagnose OCD.</div></div>
+<div class="card"><span class="tag violet">Functional changes • fMRI / PET</span><h3>How the brain is working</h3><p>Some studies find altered activity in the OFC, ACC, striatum, and thalamus. Activity can differ depending on symptoms, tasks, and treatment status.</p><p>For some people, successful treatment is associated with changes in activity within these circuits.</p></div>
+</div>
+</section>
+<section id="circuit" class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Follow the signal</div><h2>The brain's feedback loop</h2></div><p>The CSTC circuit is a group of connected brain areas that help control decisions, habits, and actions. Tap each part to follow the signal.</p></div>
+<div class="diagram">
+<svg viewBox="0 0 760 360" role="img" aria-label="Simplified CSTC brain circuit diagram">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7890b8"/></marker></defs>
+<path class="edge" d="M170 90 L270 90"/><path class="edge" d="M390 90 L490 90"/><path class="edge" d="M610 115 L610 235"/><path class="edge" d="M490 265 L390 265"/><path class="edge" d="M270 265 L170 265"/><path class="edge dashed" d="M110 235 L110 125"/>
+<g class="node selected" data-node="cortex"><rect x="35" y="55" width="135" height="70"/><text x="102" y="83">Frontal cortex</text><text x="102" y="103" style="font-size:11px;font-weight:500">OFC + ACC</text></g>
+<g class="node" data-node="striatum"><rect x="270" y="55" width="120" height="70"/><text x="330" y="84">Striatum</text><text x="330" y="104" style="font-size:11px;font-weight:500">caudate</text></g>
+<g class="node" data-node="pallidum"><rect x="490" y="55" width="120" height="70"/><text x="550" y="84">Pallidum</text><text x="550" y="104" style="font-size:11px;font-weight:500">output relay</text></g>
+<g class="node" data-node="thalamus"><rect x="490" y="235" width="120" height="70"/><text x="550" y="275">Thalamus</text></g>
+<g class="node" data-node="return"><rect x="270" y="235" width="120" height="70"/><text x="330" y="264">Back to</text><text x="330" y="284">cortex</text></g>
+<g class="node" data-node="amygdala"><rect x="35" y="235" width="135" height="70"/><text x="102" y="264">Amygdala</text><text x="102" y="284" style="font-size:11px;font-weight:500">emotion input</text></g>
+<text x="220" y="78" fill="#aebbd3" font-size="11">signals</text><text x="410" y="78" fill="#aebbd3" font-size="11">selection</text><text x="625" y="180" fill="#aebbd3" font-size="11">relay</text><text x="405" y="250" fill="#aebbd3" font-size="11">feedback</text>
+</svg>
+<div class="legend"><span><i class="dot"></i>Core CSTC route</span><span style="color:var(--violet)">Dashed = simplified emotional influence</span></div>
+<div class="pathnote" id="nodeDetail" aria-live="polite"><b style="color:var(--cyan)">Frontal cortex (OFC + ACC):</b> Evaluates possible outcomes and monitors conflict or errors. It sends signals into the striatum.</div>
+</div>
+<div class="steps">
+<div class="step"><b>1 • Cortex</b><span>Evaluates a possible problem or action.</span></div><div class="step"><b>2 • Striatum</b><span>Helps select and learn actions or habits.</span></div><div class="step"><b>3 • Thalamus</b><span>Relays signals back toward the cortex.</span></div><div class="step"><b>4 • Feedback</b><span>The loop repeats and helps guide the next response.</span></div>
+</div>
+<div class="callout">Researchers think the balance between brain signals that start actions and signals that slow them down may work differently in OCD. This is one helpful model, not the full explanation for everyone.</div>
+</section>
+<section id="chemistry" class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Chemical communication</div><h2>Neurotransmitters</h2></div><p>Neurotransmitters are chemicals that help brain cells send messages. No single chemical explains OCD.</p></div>
+<div class="card">
+<div class="tabs" role="tablist"><button class="tab active" data-chem="serotonin">Serotonin</button><button class="tab" data-chem="dopamine">Dopamine</button><button class="tab" data-chem="glutamate">Glutamate</button><button class="tab" data-chem="gaba">GABA</button><button class="tab" data-chem="norepi">Norepinephrine</button></div>
+<div class="tabcontent" id="chemDetail" aria-live="polite"><span class="tag cyan">Serotonin • 5-HT</span><h3>Modulates mood, anxiety, and flexible behavior</h3><p>Serotonin is strongly implicated because medications that affect serotonin signaling can reduce OCD symptoms for many people. That does not mean OCD is simply caused by “low serotonin”; the exact mechanisms are more complex.</p></div>
+</div>
+</section>
+<section class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Put it together</div><h2>From brain signals to symptoms</h2></div><p>A simplified example of how the regions may interact—not a description of every person with OCD.</p></div>
+<div class="grid">
+<div class="card"><span class="tag coral">1 / Threat appraisal</span><h3>A signal feels important</h3><p>The OFC and emotion-related networks may assign too much significance to a possible risk or uncertainty.</p></div>
+<div class="card"><span class="tag cyan">2 / Error monitoring</span><h3>The “not-right” signal persists</h3><p>The ACC may keep signaling conflict, doubt, or incompleteness instead of allowing the concern to fade.</p></div>
+<div class="card"><span class="tag violet">3 / Repeated response</span><h3>The loop stays active</h3><p>CSTC circuit differences may make it harder to disengage from a thought or stop a repeated action once it begins.</p></div>
+</div>
+</section>
+<section id="quiz" class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Quick knowledge check</div><h2>Can you connect the clues?</h2></div><p>Answer these three questions to check what you learned.</p></div>
+<div class="card">
+<div class="quiztop"><span id="qCount">Question 1 of 3</span><span id="score">Score: 0</span></div>
+<p class="quizq" id="question">Which region is especially involved in monitoring conflict and errors?</p>
+<div class="answers" id="answers"><button class="answer" data-correct="false">Amygdala</button><button class="answer" data-correct="true">Anterior cingulate cortex</button><button class="answer" data-correct="false">Occipital cortex</button></div>
+<div class="feedback" id="feedback"></div><button class="tab" id="next" style="display:none">Next question →</button>
+</div>
+</section>
+<section class="wrap reveal">
+<div class="sectionhead"><div><div class="eyebrow">Research notes</div><h2>Sources & accuracy checks</h2></div><p>Use these research reviews as starting points for your presentation citations.</p></div>
+<div class="card">
+<ul class="sources">
+<li><a href="https://psychiatryonline.org/doi/full/10.1176/appi.ajp.2020.20111601" target="_blank" rel="noopener">Harmonizing the Neurobiology and Treatment of OCD</a> — review of brain circuits and treatment-related findings.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7687999/" target="_blank" rel="noopener">Multi-level assessment of OCD</a> — connects neural circuits with neurochemical systems.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7370844/" target="_blank" rel="noopener">Obsessive–compulsive disorder</a> — broad review of symptoms, brain networks, and functional imaging.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8223624/" target="_blank" rel="noopener">Defining functional brain networks underlying OCD</a> — systematic review of treatment-associated imaging changes.</li>
+</ul>
+<div class="callout">Presentation takeaway: OCD is best understood as a condition involving interacting brain networks—not damage to one brain part or a single neurotransmitter imbalance.</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">INSIDE OCD • Neurobiology Explorer<br><span>Educational resource. Brain-imaging findings describe patterns across groups; they do not diagnose an individual.</span></div></footer>
+<script>
+const regions={
+acc:{tag:"01 / ACC",title:"Anterior cingulate cortex",role:"Think of it as the brain's “error-monitoring” and conflict-monitoring system.",body:"It helps notice when an action conflicts with a goal or when something feels incomplete.",connection:"Some studies find altered or increased activity in parts of the ACC, especially during symptom-related or error-monitoring tasks. This may contribute to persistent doubt or a feeling that something is not resolved—but it is not the only cause of compulsions.",color:"cyan"},
+amygdala:{tag:"02 / AMYGDALA",title:"Amygdala",role:"Think of it as part of the brain's emotional-importance and threat-learning system.",body:"It helps the brain learn which situations are emotionally significant and respond to fear-related information.",connection:"Imaging studies sometimes find altered amygdala activity during emotional or symptom-provoking tasks. Its involvement may help explain heightened emotional responses for some people, but findings are not identical across all studies.",color:"coral"},
+ofc:{tag:"03 / OFC",title:"Orbitofrontal cortex",role:"Think of it as a system that evaluates outcomes, value, and possible consequences.",body:"It helps estimate whether an outcome is good, bad, risky, or unexpected, then updates decisions when circumstances change.",connection:"The OFC is a central region in many OCD circuit models. Studies often report altered activity in OFC-related networks, which may contribute to repeatedly evaluating a possible threat or feeling unable to settle on a decision.",color:"violet"}
+};
+document.querySelectorAll(".region").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".region").forEach(x=>x.classList.remove("active"));btn.classList.add("active");const r=regions[btn.dataset.region];document.getElementById("regionDetail").innerHTML=`<div class="detailgrid"><div><span class="tag ${r.color}">${r.tag}</span><h3>${r.title}</h3><p class="big">${r.role}</p><p>${r.body}</p></div><div class="mini"><strong>Possible OCD connection</strong>${r.connection}</div></div>`;}));
+const nodes={
+cortex:["Frontal cortex (OFC + ACC):","Evaluates possible outcomes and monitors conflict or errors. It sends signals into the striatum."],
+striatum:["Striatum (including the caudate):","Helps select actions and build habits. It receives information from the cortex and helps regulate which signals continue through the loop."],
+pallidum:["Globus pallidus:","A major output station of the basal ganglia. Along with related structures, it helps regulate how strongly the thalamus is inhibited."],
+thalamus:["Thalamus:","Acts as a relay, sending processed signals back toward the cortex. The returning signal helps shape the next thought or action."],
+return:["Cortical feedback:","The information returns to frontal regions. A regulated loop supports flexible decisions; altered signaling may make it harder to disengage from repetitive thoughts or actions."],
+amygdala:["Amygdala (related emotional network):","Contributes emotional and threat-related information to connected networks. It is relevant to OCD research, but it is not one of the core relay stations in the simplified CSTC loop."]
+};
+document.querySelectorAll(".node").forEach(n=>n.addEventListener("click",()=>{document.querySelectorAll(".node").forEach(x=>x.classList.remove("selected"));n.classList.add("selected");let d=nodes[n.dataset.node];document.getElementById("nodeDetail").innerHTML=`<b style="color:var(--cyan)">${d[0]}</b> ${d[1]}`;}));
+const chemicals={
+serotonin:["Serotonin • 5-HT","Modulates mood, anxiety, and flexible behavior","Serotonin is strongly implicated because medications that affect serotonin signaling can reduce OCD symptoms for many people. That does not mean OCD is simply caused by “low serotonin”; the exact mechanisms are more complex."],
+dopamine:["Dopamine","Involved in motivation, reward learning, and habits","Dopamine signaling may contribute to habit learning and the reinforcement of repeated behaviors. Researchers study how dopamine interacts with fronto-striatal circuits in OCD."],
+glutamate:["Glutamate","The brain's main excitatory neurotransmitter","Glutamate carries many signals from the cortex to the striatum. Research suggests that altered glutamate signaling may contribute to CSTC circuit differences, although results are complex."],
+gaba:["GABA","The brain's main inhibitory neurotransmitter","GABA helps reduce or regulate neuronal activity. It is important in basal-ganglia pathways that help balance action-facilitating and action-restraining signals."],
+norepi:["Norepinephrine","Involved in alertness and stress responses","Norepinephrine may influence attention, arousal, and responses to stress. It is less central to the main OCD circuit model than serotonin, glutamate, and GABA, and its role is still being studied."]
+};
+document.querySelectorAll(".tab[data-chem]").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab[data-chem]").forEach(x=>x.classList.remove("active"));t.classList.add("active");let d=chemicals[t.dataset.chem];document.getElementById("chemDetail").innerHTML=`<span class="tag cyan">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p>`;}));
+const quiz=[
+{q:"Which region is especially involved in monitoring conflict and errors?",a:["Amygdala","Anterior cingulate cortex","Occipital cortex"],c:1,why:"The ACC helps monitor conflict, errors, and feelings of incompleteness."},
+{q:"Which pathway is a major model for communication involved in OCD?",a:["CSTC circuit","Visual pathway","Auditory pathway"],c:0,why:"The cortico-striato-thalamo-cortical circuit connects frontal cortex, basal ganglia, thalamus, and back to cortex."},
+{q:"Which statement about serotonin is most accurate?",a:["OCD is always caused by low serotonin","Serotonin has no connection to OCD","Serotonin is implicated, but OCD is not explained by one chemical"],c:2,why:"Serotonin-related treatments can help many people, but the biology is more complex than a simple deficiency."}
+];let qi=0,score=0,answered=false;
+function loadQ(){let q=quiz[qi];document.getElementById("qCount").textContent=`Question ${qi+1} of ${quiz.length}`;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("next").style.display="none";answered=false;document.getElementById("answers").innerHTML=q.a.map((a,i)=>`<button class="answer" data-i="${i}">${a}</button>`).join("");document.querySelectorAll(".answer").forEach(b=>b.addEventListener("click",()=>{if(answered)return;answered=true;let good=Number(b.dataset.i)===q.c;if(good)score++;document.getElementById("score").textContent=`Score: ${score}`;document.getElementById("feedback").textContent=(good?"Correct! ":"Not quite. ")+q.why;document.querySelectorAll(".answer").forEach(x=>{x.disabled=true;if(Number(x.dataset.i)===q.c)x.style.borderColor="var(--lime)";});document.getElementById("next").style.display="inline-block";}));}
+document.getElementById("next").addEventListener("click",()=>{qi++;if(qi<quiz.length){loadQ()}else{document.getElementById("qCount").textContent="Complete";document.getElementById("question").textContent=`You scored ${score} out of ${quiz.length}.`;document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="Review the regions and circuit, then try explaining the pathway in your own words.";document.getElementById("next").textContent="Restart quiz";document.getElementById("next").onclick=()=>{qi=0;score=0;document.getElementById("score").textContent="Score: 0";document.getElementById("next").textContent="Next question →";document.getElementById("next").onclick=null;loadQ();};}});
+loadQ();
+
+// Interactive 3D brain model. Three.js is loaded from a public CDN.
+(async function initBrain3D(){
+ const host=document.getElementById('brain3dCanvas'); if(!host)return;
+ try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a1325);
+  const camera=new THREE.PerspectiveCamera(38,1,0.1,100);camera.position.set(0,1.2,7.4);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xb9d8ff,1.7));
+  const key=new THREE.DirectionalLight(0xffffff,2.3);key.position.set(4,5,6);scene.add(key);
+  const fill=new THREE.PointLight(0x6f9fff,1.8);fill.position.set(-4,-1,3);scene.add(fill);
+  const brain=new THREE.Group();scene.add(brain);
+  const mat=new THREE.MeshStandardMaterial({color:0x9aaac7,roughness:.78,metalness:.03,transparent:true,opacity:.91});
+  // Two softly lobed hemispheres create a recognizable, simplified brain silhouette.
+  function makeHemisphere(side){
+   const geo=new THREE.SphereGeometry(1,72,56);
+   const pos=geo.attributes.position;
+   for(let i=0;i<pos.count;i++){
+    let x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    const ripple=(Math.sin(y*18+z*5)*.018+Math.sin(y*31-z*7)*.009+Math.cos(z*22+x*5)*.008);
+    const scale=1+ripple;
+    pos.setXYZ(i,x*1.48*scale+side*.76,y*1.13*scale,z*.91*scale);
+   }
+   geo.computeVertexNormals();
+   const mesh=new THREE.Mesh(geo,mat);mesh.position.x=side*.12;brain.add(mesh);
+   // Curved surface folds (decorative sulci) follow the outer hemisphere.
+   const foldMat=new THREE.MeshBasicMaterial({color:0x536987,transparent:true,opacity:.43});
+   for(let j=0;j<13;j++){
+    const pts=[];const yy=-.83+j*.135;
+    for(let k=0;k<=34;k++){
+     const t=-1.25+k*(2.5/34), x=Math.sin(t)*1.35;
+     const y=yy+Math.sin(t*2+j)*.045;
+     const z=Math.sqrt(Math.max(.06,1-(x/1.55)**2-(y/1.2)**2))*.93;
+     pts.push(new THREE.Vector3(side*.76+side*x,y,z));
+    }
+    const curve=new THREE.CatmullRomCurve3(pts);
+    brain.add(new THREE.Mesh(new THREE.TubeGeometry(curve,48,.009,5,false),foldMat));
+   }
+  }
+  makeHemisphere(-1);makeHemisphere(1);
+  // A narrow central groove helps distinguish the two halves.
+  const groove=new THREE.Mesh(new THREE.BoxGeometry(.055,1.8,.12),new THREE.MeshBasicMaterial({color:0x263955,transparent:true,opacity:.8}));groove.position.set(0,0,.8);brain.add(groove);
+  // Highlight points are intentionally approximate educational locations.
+  const markers=[
+   {id:'acc',name:'Anterior cingulate cortex (ACC)',color:0x67e8f9,pos:[0,.28,.91],desc:'Helps notice mistakes and conflicts. In OCD, some studies find differences in activity in this monitoring area.'},
+   {id:'amygdala',name:'Amygdala',color:0xff9b8f,pos:[-.55,-.48,.34],desc:'Helps process emotions and learn about threats. It sits deep inside the brain, so it is shown through the transparent model.'},
+   {id:'ofc',name:'Orbitofrontal cortex (OFC)',color:0xb8a4ff,pos:[.58,-.82,.57],desc:'Helps judge possible outcomes and risks. Differences in OFC-related activity are often discussed in OCD research.'}
+  ];
+  const markerObjects=[];
+  markers.forEach(m=>{
+   const glow=new THREE.Mesh(new THREE.SphereGeometry(.105,24,24),new THREE.MeshBasicMaterial({color:m.color}));
+   glow.position.set(...m.pos);glow.userData=m;brain.add(glow);markerObjects.push(glow);
+   const halo=new THREE.Mesh(new THREE.SphereGeometry(.18,24,24),new THREE.MeshBasicMaterial({color:m.color,transparent:true,opacity:.18}));
+   halo.position.copy(glow.position);brain.add(halo);
+  });
+  let labelsOn=true;const labelSprites=[];
+  function makeLabel(text,color){
+   const c=document.createElement('canvas');c.width=512;c.height=100;const ctx=c.getContext('2d');
+   ctx.fillStyle='#0b1426dd';ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(4,4,504,92,22);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#ffffff';ctx.font='bold  thirtypx Arial';ctx.font='bold  thirtypx Arial'.replace('thirty','30');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,50);
+   const tex=new THREE.CanvasTexture(c);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+   sprite.scale.set(1.55,.3,1);return sprite;
+  }
+  markers.forEach((m,i)=>{const s=makeLabel(m.name,m.color.toString(16));s.position.set(m.pos[0]+(i===1?-.6:.55),m.pos[1]+.24,m.pos[2]+.1);brain.add(s);labelSprites.push(s)});
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let dragging=false,lastX=0,lastY=0,downX=0,downY=0,rotating=false;
+  renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;rotating=false;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+  renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)>3)rotating=true;brain.rotation.y+=dx*.009;brain.rotation.x+=dy*.006;brain.rotation.x=Math.max(-.8,Math.min(.8,brain.rotation.x));lastX=e.clientX;lastY=e.clientY});
+  renderer.domElement.addEventListener('pointerup',e=>{
+   dragging=false;if(rotating)return;
+   const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+   raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(markerObjects);
+   if(hits.length){const m=hits[0].object.userData;document.getElementById('brain3dInfo').innerHTML=`<span class="tag" style="color:#${m.color.toString(16).padStart(6,'0')}">BRAIN REGION</span><h3>${m.name}</h3><p>${m.desc}</p><p style="font-size:.88rem">This is a simplified teaching model. The marker shows an approximate location, not the exact border of the structure.</p>`;}
+  });
+  renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();camera.position.z=Math.max(4.4,Math.min(10,camera.position.z+e.deltaY*.006))},{passive:false});
+  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(host);resize();
+  document.getElementById('brainReset').addEventListener('click',()=>{brain.rotation.set(0,0,0);camera.position.set(0,1.2,7.4)});
+  document.getElementById('brainLabels').addEventListener('click',e=>{labelsOn=!labelsOn;labelSprites.forEach(s=>s.visible=labelsOn);e.currentTarget.classList.toggle('active',labelsOn);e.currentTarget.textContent=labelsOn?'Show labels':'Hide labels'});
+  function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
+ }catch(err){document.getElementById('brain3dFallback').hidden=false;}
+})();
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body></html>
